@@ -1,4 +1,4 @@
-# microsservicos
+# gestao-de-residuos
 
 ## para colaboradores do projeto
 
