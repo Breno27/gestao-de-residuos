@@ -2,6 +2,8 @@ package br.com.fiap.microsservicos.model;
 
 import jakarta.persistence.*;
 
+import java.util.Objects;
+
 @Entity
 @Table(name = "MOTORISTA")
 public class Motorista {
@@ -29,5 +31,18 @@ public class Motorista {
 
     public String getCnh() {
         return cnh;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Motorista motorista = (Motorista) o;
+        return Objects.equals(id, motorista.id) && Objects.equals(nome, motorista.nome) && Objects.equals(cnh, motorista.cnh);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, nome, cnh);
     }
 }
