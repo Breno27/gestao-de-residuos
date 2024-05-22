@@ -23,6 +23,9 @@ public class Caminhao {
     @Embedded
     private Localizacao localizacao;
 
+    @ManyToOne
+    private Motorista motorista;
+
     public Long getId() {
         return id;
     }
