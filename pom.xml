@@ -11,8 +11,8 @@
     <groupId>br.com.fiap</groupId>
     <artifactId>gestao-de-residuos</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>microsservicos</name>
-    <description>Microservicos RESTful API</description>
+    <name>gestaoderesiduos</name>
+    <description>gestao-de-residuos RESTful API</description>
     <properties>
         <java.version>17</java.version>
     </properties>
