@@ -2,6 +2,7 @@ package br.com.fiap.gestaoderesiduos.model;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 
 @Entity
@@ -22,8 +23,11 @@ public class RecipienteDeLixo {
     @Embedded
     private Localizacao localizacao;
 
-    private Double capacidade;
-    private Double nivelAtualLixo;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal capacidade;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal nivelAtualLixo;
 
     public RecipienteDeLixo() {
     }
@@ -40,19 +44,19 @@ public class RecipienteDeLixo {
         return localizacao;
     }
 
-    public Double getCapacidade() {
+    public BigDecimal getCapacidade() {
         return capacidade;
     }
 
-    public Double getNivelAtualLixo() {
+    public BigDecimal getNivelAtualLixo() {
         return nivelAtualLixo;
     }
 
-    public void setCapacidade(Double capacidade) {
+    public void setCapacidade(BigDecimal capacidade) {
         this.capacidade = capacidade;
     }
 
-    public void setNivelAtualLixo(Double nivelAtualLixo) {
+    public void setNivelAtualLixo(BigDecimal nivelAtualLixo) {
         this.nivelAtualLixo = nivelAtualLixo;
     }
 
