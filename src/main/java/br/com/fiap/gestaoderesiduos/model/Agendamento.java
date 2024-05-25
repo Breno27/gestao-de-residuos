@@ -16,7 +16,8 @@ public class Agendamento {
     )
     @SequenceGenerator(
             name = "SEQ_AGENDAMENTO",
-            sequenceName = "SEQ_AGENDAMENTO"
+            sequenceName = "SEQ_AGENDAMENTO",
+            allocationSize = 1
     )
     private Long id;
 

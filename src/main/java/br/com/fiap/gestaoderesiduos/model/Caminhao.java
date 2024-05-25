@@ -16,7 +16,8 @@ public class Caminhao {
     )
     @SequenceGenerator(
             name = "SEQ_CAMINHAO",
-            sequenceName = "SEQ_CAMINHAO"
+            sequenceName = "SEQ_CAMINHAO",
+            allocationSize = 1
     )
     private Long id;
     private String placa;

@@ -16,7 +16,8 @@ public class RecipienteDeLixo {
     )
     @SequenceGenerator(
             name = "SEQ_RECIPIENTE_DE_LIXO",
-            sequenceName = "SEQ_RECIPIENTE_DE_LIXO"
+            sequenceName = "SEQ_RECIPIENTE_DE_LIXO",
+            allocationSize = 1
     )
     private Long id;
 

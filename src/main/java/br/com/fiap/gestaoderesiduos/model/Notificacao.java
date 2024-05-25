@@ -15,7 +15,8 @@ public class Notificacao {
     )
     @SequenceGenerator(
             name = "SEQ_NOTIFICACAO",
-            sequenceName = "SEQ_NOTIFICACAO"
+            sequenceName = "SEQ_NOTIFICACAO",
+            allocationSize = 1
     )
     private Long id;
 

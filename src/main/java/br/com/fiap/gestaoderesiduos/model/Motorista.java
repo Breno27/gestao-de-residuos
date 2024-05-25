@@ -15,7 +15,8 @@ public class Motorista {
     )
     @SequenceGenerator(
             name = "SEQ_MOTORISTA",
-            sequenceName = "SEQ_MOTORISTA"
+            sequenceName = "SEQ_MOTORISTA",
+            allocationSize = 1
     )
     private Long id;
     private String nome;
