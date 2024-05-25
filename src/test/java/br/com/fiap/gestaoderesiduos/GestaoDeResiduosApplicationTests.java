@@ -1,10 +1,10 @@
-package br.com.fiap.microsservicos;
+package br.com.fiap.gestaoderesiduos;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class MicrosservicosApplicationTests {
+class GestaoDeResiduosApplicationTests {
 
 	@Test
 	void contextLoads() {
