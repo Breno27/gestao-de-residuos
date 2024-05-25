@@ -14,7 +14,11 @@ import org.springframework.web.bind.annotation.*;
 public class RecipienteDeLixoController {
 
     @Autowired
-    private RecipienteDeLixoService service;
+    private final RecipienteDeLixoService service;
+
+    public RecipienteDeLixoController(RecipienteDeLixoService service) {
+        this.service = service;
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

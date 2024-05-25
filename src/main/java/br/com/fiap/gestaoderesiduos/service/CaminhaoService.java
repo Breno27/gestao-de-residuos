@@ -13,7 +13,11 @@ import org.springframework.stereotype.Service;
 public class CaminhaoService {
 
     @Autowired
-    private CaminhaoRepository caminhaoRepository;
+    private final CaminhaoRepository caminhaoRepository;
+
+    public CaminhaoService(CaminhaoRepository caminhaoRepository) {
+        this.caminhaoRepository = caminhaoRepository;
+    }
 
     public CaminhaoExibicaoDto cadastrar(CaminhaoCadastroDto caminhaoCadastroDto) {
         Caminhao caminhao = new Caminhao();

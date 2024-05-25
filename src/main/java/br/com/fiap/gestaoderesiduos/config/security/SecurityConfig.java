@@ -19,7 +19,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     @Autowired
-    private VerificarToken verificarToken;
+    private final VerificarToken verificarToken;
+
+    public SecurityConfig(VerificarToken verificarToken) {
+        this.verificarToken = verificarToken;
+    }
 
     @Bean
     public SecurityFilterChain filtrarCadeiaDeSeguranca(

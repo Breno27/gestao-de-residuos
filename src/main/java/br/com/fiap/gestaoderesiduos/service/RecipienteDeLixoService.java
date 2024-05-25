@@ -13,10 +13,15 @@ import org.springframework.stereotype.Service;
 public class RecipienteDeLixoService {
 
     @Autowired
-    private RecipienteDeLixoRepository recipienteDeLixoRepository;
+    private final RecipienteDeLixoRepository recipienteDeLixoRepository;
 
     @Autowired
-    private NotificacaoService notificacaoService;
+    private final NotificacaoService notificacaoService;
+
+    public RecipienteDeLixoService(RecipienteDeLixoRepository recipienteDeLixoRepository, NotificacaoService notificacaoService) {
+        this.recipienteDeLixoRepository = recipienteDeLixoRepository;
+        this.notificacaoService = notificacaoService;
+    }
 
     public RecipienteDeLixoExibicaoDto cadastrar(RecipienteDeLixoCadastroDto recipienteCadastroDto) {
         if (recipienteCadastroDto.capacidade() <= 0) {

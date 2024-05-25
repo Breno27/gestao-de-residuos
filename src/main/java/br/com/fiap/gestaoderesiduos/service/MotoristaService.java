@@ -13,7 +13,11 @@ import org.springframework.stereotype.Service;
 public class MotoristaService {
 
     @Autowired
-    private MotoristaRepository motoristaRepository;
+    private final MotoristaRepository motoristaRepository;
+
+    public MotoristaService(MotoristaRepository motoristaRepository) {
+        this.motoristaRepository = motoristaRepository;
+    }
 
     public MotoristaExibicaoDto cadastrar(MotoristaCadastroDto motoristaCadastroDto) {
         Motorista motorista = new Motorista();

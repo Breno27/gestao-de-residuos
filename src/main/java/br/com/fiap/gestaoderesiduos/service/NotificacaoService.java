@@ -8,6 +8,8 @@ import br.com.fiap.gestaoderesiduos.repository.RecipienteDeLixoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,16 +18,23 @@ import java.util.stream.Collectors;
 public class NotificacaoService {
 
     @Autowired
-    private NotificacaoRepository notificacaoRepository;
+    private final NotificacaoRepository notificacaoRepository;
 
     @Autowired
-    private RecipienteDeLixoRepository recipienteDeLixoRepository;
+    private final RecipienteDeLixoRepository recipienteDeLixoRepository;
+
+    public NotificacaoService(NotificacaoRepository notificacaoRepository, RecipienteDeLixoRepository recipienteDeLixoRepository) {
+        this.notificacaoRepository = notificacaoRepository;
+        this.recipienteDeLixoRepository = recipienteDeLixoRepository;
+    }
 
     public void verificarCapacidadeRecipientes() {
         List<RecipienteDeLixo> recipientes = recipienteDeLixoRepository.findAll();
         for (RecipienteDeLixo recipiente : recipientes) {
-            double percentualAtual = (recipiente.getNivelAtualLixo() / recipiente.getCapacidade()) * 100;
-            if (percentualAtual >= 70) {
+            BigDecimal percentualAtual = recipiente.getNivelAtualLixo()
+                    .divide(recipiente.getCapacidade(), 2, RoundingMode.HALF_UP)
+                    .multiply(BigDecimal.valueOf(100));
+            if (percentualAtual.doubleValue() >= 70) {
                 criarNotificacao(recipiente);
             }
         }

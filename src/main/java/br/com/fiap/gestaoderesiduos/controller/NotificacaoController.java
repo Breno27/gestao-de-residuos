@@ -13,7 +13,11 @@ import java.util.List;
 public class NotificacaoController {
 
     @Autowired
-    private NotificacaoService notificacaoService;
+    private final NotificacaoService notificacaoService;
+
+    public NotificacaoController(NotificacaoService notificacaoService) {
+        this.notificacaoService = notificacaoService;
+    }
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)

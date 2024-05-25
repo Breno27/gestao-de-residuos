@@ -7,7 +7,6 @@ import java.util.Optional;
 
 public interface RecipienteDeLixoRepository extends JpaRepository<RecipienteDeLixo, Long> {
 
-    Optional
-            <RecipienteDeLixo> findById(Long id);
+    Optional<RecipienteDeLixo> findById(Long id);
 
 }

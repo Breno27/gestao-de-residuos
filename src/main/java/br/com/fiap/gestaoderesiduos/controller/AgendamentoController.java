@@ -14,7 +14,11 @@ import org.springframework.web.bind.annotation.*;
 public class AgendamentoController {
 
     @Autowired
-    private AgendamentoService service;
+    private final AgendamentoService service;
+
+    public AgendamentoController(AgendamentoService service) {
+        this.service = service;
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

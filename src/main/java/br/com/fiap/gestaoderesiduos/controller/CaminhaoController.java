@@ -14,7 +14,11 @@ import org.springframework.web.bind.annotation.*;
 public class CaminhaoController {
 
     @Autowired
-    private CaminhaoService service;
+    private final CaminhaoService service;
+
+    public CaminhaoController(CaminhaoService service) {
+        this.service = service;
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

@@ -1,9 +1,9 @@
 package br.com.fiap.gestaoderesiduos.controller;
 
+import br.com.fiap.gestaoderesiduos.dto.MotoristaCadastroDto;
+import br.com.fiap.gestaoderesiduos.dto.MotoristaExibicaoDto;
 import br.com.fiap.gestaoderesiduos.model.Motorista;
 import br.com.fiap.gestaoderesiduos.service.MotoristaService;
-import br.com.fiap.gestaoderesiduos.dto.MotoristaExibicaoDto;
-import br.com.fiap.gestaoderesiduos.dto.MotoristaCadastroDto;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -14,7 +14,11 @@ import org.springframework.web.bind.annotation.*;
 public class MotoristaController {
 
     @Autowired
-    private MotoristaService service;
+    private final MotoristaService service;
+
+    public MotoristaController(MotoristaService service) {
+        this.service = service;
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

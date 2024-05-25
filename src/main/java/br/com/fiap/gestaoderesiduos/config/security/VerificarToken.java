@@ -18,10 +18,15 @@ import java.io.IOException;
 public class VerificarToken extends OncePerRequestFilter {
 
     @Autowired
-    private TokenService tokenService;
+    private final TokenService tokenService;
 
     @Autowired
-    private UsuarioRepository usuarioRepository;
+    private final UsuarioRepository usuarioRepository;
+
+    public VerificarToken(TokenService tokenService, UsuarioRepository usuarioRepository) {
+        this.tokenService = tokenService;
+        this.usuarioRepository = usuarioRepository;
+    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,

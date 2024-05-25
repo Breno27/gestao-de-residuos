@@ -15,10 +15,15 @@ import org.springframework.stereotype.Service;
 public class AgendamentoService {
 
     @Autowired
-    private AgendamentoRepository agendamentoRepository;
+    private final AgendamentoRepository agendamentoRepository;
 
     @Autowired
-    private RecipienteDeLixoRepository recipienteDeLixoRepository;
+    private final RecipienteDeLixoRepository recipienteDeLixoRepository;
+
+    public AgendamentoService(AgendamentoRepository agendamentoRepository, RecipienteDeLixoRepository recipienteDeLixoRepository) {
+        this.agendamentoRepository = agendamentoRepository;
+        this.recipienteDeLixoRepository = recipienteDeLixoRepository;
+    }
 
     public AgendamentoExibicaoDto cadastrar(AgendamentoCadastroDto agendamentoCadastroDto) {
         Agendamento agendamento = new Agendamento();
