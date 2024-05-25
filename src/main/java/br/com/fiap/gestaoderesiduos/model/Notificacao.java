@@ -26,6 +26,9 @@ public class Notificacao {
     @JoinColumn(name = "RECIPIENTE_DE_LIXO_ID", nullable = false)
     private RecipienteDeLixo recipienteDeLixo;
 
+    public Notificacao() {
+    }
+
     public Long getId() {
         return id;
     }

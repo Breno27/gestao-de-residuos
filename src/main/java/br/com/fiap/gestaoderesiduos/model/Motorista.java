@@ -21,6 +21,17 @@ public class Motorista {
     private String nome;
     private String cnh;
 
+    public Motorista() {
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setCnh(String cnh) {
+        this.cnh = cnh;
+    }
+
     public Long getId() {
         return id;
     }

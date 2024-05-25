@@ -33,6 +33,25 @@ public class Usuario implements UserDetails {
     @Enumerated(EnumType.STRING)
     private UsuarioRole role;
 
+    public Usuario() {
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setRole(UsuarioRole role) {
+        this.role = role;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
     public UsuarioRole getRole() {
         return role;
     }
