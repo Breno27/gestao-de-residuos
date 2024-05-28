@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>br.com.fiap</groupId>
-    <artifactId>gestao-de-residuos</artifactId>
+    <artifactId>gestaoderesiduos</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>gestaoderesiduos</name>
     <description>gestao-de-residuos RESTful API</description>

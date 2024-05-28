@@ -4,8 +4,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record MotoristaCadastroDto(
-        Long id,
-
         @NotBlank(message = "O nome do motorista é obrigatório!")
         String nome,
 

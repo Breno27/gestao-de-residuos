@@ -19,6 +19,7 @@ public class Caminhao {
             sequenceName = "SEQ_CAMINHAO",
             allocationSize = 1
     )
+    @Column(name = "CAMINHAO_ID")
     private Long id;
     private String placa;
     private String modelo;
@@ -27,6 +28,7 @@ public class Caminhao {
     private Localizacao localizacao;
 
     @ManyToOne
+    @JoinColumn(name = "MOTORISTA_ID")
     private Motorista motorista;
 
     public Caminhao() {

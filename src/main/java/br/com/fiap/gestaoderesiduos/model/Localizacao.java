@@ -15,10 +15,16 @@ public class Localizacao {
     @Column(precision = 10, scale = 7)
     private BigDecimal longitude;
 
-    @Column(name = "ultima_localizacao")
+    @Column(name = "ULTIMA_LOCALIZACAO")
     private Instant ultimaLocalizacao;
 
     public Localizacao() {
+    }
+
+    public Localizacao(BigDecimal latitude, BigDecimal longitude, Instant ultimaLocalizacao) {
+        this.latitude = latitude;
+        this.longitude = longitude;
+        this.ultimaLocalizacao = ultimaLocalizacao;
     }
 
     public BigDecimal getLatitude() {

@@ -19,6 +19,7 @@ public class Agendamento {
             sequenceName = "SEQ_AGENDAMENTO",
             allocationSize = 1
     )
+    @Column(name = "AGENDAMENTO_ID")
     private Long id;
 
     private LocalDate dia;

@@ -4,17 +4,17 @@ import br.com.fiap.gestaoderesiduos.model.Localizacao;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record RecipienteDeLixoCadastroDto(
-        Long id,
+import java.math.BigDecimal;
 
-        @NotBlank(message = "A localização do recipiente é obrigatória")
+public record RecipienteDeLixoCadastroDto(
+        @NotNull(message = "A localização do recipiente é obrigatória")
         Localizacao localizacao,
 
         @NotNull(message = "A capacidade do recipiente é obrigatória")
-        Double capacidade,
+        BigDecimal capacidade,
 
         @NotNull(message = "O nível atual de lixo no recipiente é obrigatório")
-        Double nivelAtualLixo
+        BigDecimal nivelAtualLixo
 ) {
 }
 
