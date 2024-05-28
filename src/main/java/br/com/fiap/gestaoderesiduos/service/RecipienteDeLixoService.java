@@ -1,13 +1,17 @@
 package br.com.fiap.gestaoderesiduos.service;
 
+import br.com.fiap.gestaoderesiduos.dto.LocalizacaoDto;
 import br.com.fiap.gestaoderesiduos.dto.RecipienteDeLixoCadastroDto;
 import br.com.fiap.gestaoderesiduos.dto.RecipienteDeLixoExibicaoDto;
+import br.com.fiap.gestaoderesiduos.model.Localizacao;
 import br.com.fiap.gestaoderesiduos.model.RecipienteDeLixo;
 import br.com.fiap.gestaoderesiduos.repository.RecipienteDeLixoRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
 
 @Service
 public class RecipienteDeLixoService {
@@ -24,18 +28,27 @@ public class RecipienteDeLixoService {
     }
 
     public RecipienteDeLixoExibicaoDto cadastrar(RecipienteDeLixoCadastroDto recipienteCadastroDto) {
-        if (recipienteCadastroDto.capacidade() <= 0) {
+        if (recipienteCadastroDto.capacidade().compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("A capacidade do recipiente deve ser maior que zero.");
         }
 
         RecipienteDeLixo recipienteDeLixo = new RecipienteDeLixo();
         BeanUtils.copyProperties(recipienteCadastroDto, recipienteDeLixo);
-        RecipienteDeLixoExibicaoDto exibicaoDto = new RecipienteDeLixoExibicaoDto(recipienteDeLixoRepository.save(recipienteDeLixo));
+
+        if (recipienteCadastroDto.localizacao() != null) {
+            Localizacao localizacao = new Localizacao();
+            BeanUtils.copyProperties(recipienteCadastroDto.localizacao(), localizacao);
+            recipienteDeLixo.setLocalizacao(localizacao);
+        }
+
+        RecipienteDeLixo salvo = recipienteDeLixoRepository.save(recipienteDeLixo);
 
         notificacaoService.verificarCapacidadeRecipientes();
 
-        return exibicaoDto;
+        return new RecipienteDeLixoExibicaoDto(salvo);
     }
+
+
 
     public RecipienteDeLixoExibicaoDto buscaRecipientePorId(Long id) {
         return recipienteDeLixoRepository.findById(id)
@@ -49,6 +62,10 @@ public class RecipienteDeLixoService {
 
         recipienteExistente.setCapacidade(recipienteDeLixo.getCapacidade());
         recipienteExistente.setNivelAtualLixo(recipienteDeLixo.getNivelAtualLixo());
+
+        Localizacao localizacao = recipienteDeLixo.getLocalizacao();
+        recipienteExistente.setLocalizacao(localizacao);
+
         RecipienteDeLixoExibicaoDto exibicaoDto = new RecipienteDeLixoExibicaoDto(recipienteDeLixoRepository.save(recipienteExistente));
 
         notificacaoService.verificarCapacidadeRecipientes();

@@ -18,6 +18,7 @@ public class Motorista {
             sequenceName = "SEQ_MOTORISTA",
             allocationSize = 1
     )
+    @Column(name = "MOTORISTA_ID")
     private Long id;
     private String nome;
     private String cnh;

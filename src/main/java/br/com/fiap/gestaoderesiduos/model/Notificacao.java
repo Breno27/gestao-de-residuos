@@ -18,6 +18,7 @@ public class Notificacao {
             sequenceName = "SEQ_NOTIFICACAO",
             allocationSize = 1
     )
+    @Column(name = "NOTIFICACAO_ID")
     private Long id;
 
     private String mensagem;

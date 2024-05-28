@@ -1,13 +1,17 @@
 package br.com.fiap.gestaoderesiduos.controller;
 
+import br.com.fiap.gestaoderesiduos.dto.LocalizacaoDto;
 import br.com.fiap.gestaoderesiduos.dto.RecipienteDeLixoCadastroDto;
 import br.com.fiap.gestaoderesiduos.dto.RecipienteDeLixoExibicaoDto;
+import br.com.fiap.gestaoderesiduos.model.Localizacao;
 import br.com.fiap.gestaoderesiduos.model.RecipienteDeLixo;
 import br.com.fiap.gestaoderesiduos.service.RecipienteDeLixoService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.Instant;
 
 @RestController
 @RequestMapping("api/recipiente")
@@ -23,7 +27,22 @@ public class RecipienteDeLixoController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public RecipienteDeLixoExibicaoDto cadastrar(@RequestBody @Valid RecipienteDeLixoCadastroDto recipienteCadastroDto) {
-        return service.cadastrar(recipienteCadastroDto);
+
+        Instant ultimaLocalizacao = Instant.parse(recipienteCadastroDto.localizacao().getUltimaLocalizacao().toString());
+
+        Localizacao localizacao = new Localizacao(
+                recipienteCadastroDto.localizacao().getLatitude(),
+                recipienteCadastroDto.localizacao().getLongitude(),
+                ultimaLocalizacao
+        );
+
+        RecipienteDeLixoCadastroDto novoRecipienteCadastroDto = new RecipienteDeLixoCadastroDto(
+                localizacao,
+                recipienteCadastroDto.capacidade(),
+                recipienteCadastroDto.nivelAtualLixo()
+        );
+
+        return service.cadastrar(novoRecipienteCadastroDto);
     }
 
     @GetMapping("/{id}")

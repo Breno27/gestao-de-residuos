@@ -19,6 +19,7 @@ public class RecipienteDeLixo {
             sequenceName = "SEQ_RECIPIENTE_DE_LIXO",
             allocationSize = 1
     )
+    @Column(name = "RECIPIENTE_DE_LIXO_ID")
     private Long id;
 
     @Embedded
@@ -27,7 +28,7 @@ public class RecipienteDeLixo {
     @Column(precision = 10, scale = 2)
     private BigDecimal capacidade;
 
-    @Column(precision = 10, scale = 2)
+    @Column(name = "NIVEL_ATUAL_LIXO", precision = 10, scale = 2)
     private BigDecimal nivelAtualLixo;
 
     public RecipienteDeLixo() {
