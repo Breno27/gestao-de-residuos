@@ -1,26 +1,43 @@
 # gestao-de-residuos
 
-## para colaboradores do projeto
+para rodar o programa com o gateway e service-discovery terá que adicionar os seguintes repositórios separados nos diretórios dessa mmaneira à seguir
 
-NÃO REALIZAR ALTERAÇÕES DIRETO NA MAIN 
+gateway
+```link
+    https://github.com/Breno27/gateway
+```
 
-para contribuir ao projeto, crie uma branch localmente para abertura de um PR
+service-discovery
+```link
+    https://github.com/Breno27/service-discovery
+```
 
-utilize o comando:
+docker-compose e collection do insomnia
+````link
+    https://drive.google.com/drive/folders/1aFtuxO_IzmxLtuQM3OjzgzCXwUgVTHvb?usp=drive_link
+````
 
-*git checkout -b \<nome da sua branch\>*
+-----------------------------
+gestao-de-residuos-ms
+    -gestao-de-residuos
+    -gateway
+    -service-discovery
+    docker-compose
+-----------------------------
 
-realize as alterações que realiza subir dentro da sua branch
+```cmd
+    docker-compose up --build
+```
 
-ao final pode utilizar:
+o banco de dados deve ser configurado para acesso total à funcionalidade, não deixei disponibilizado pois foi criado baseado num db fechado oracle da faculdade 
 
-git push
+para validação de que está tudo de pé, acesse o link
 
-e assim o próprio git te recomendará o comando correto para subida das alterações
+```link
+    http://localhost:5050
+```
 
-git push --set-upstream origin <nome da sua branch>
-(pode ser resumido em *git push -u origin \<nome da sua branch\>*)
+e poderá visualizar o gateway e o gestaoderesiduos assim que estiver de pé
 
-ao abrir o github dentro do projeto terá a opção de compare & pull request para criação do PR
-
-onde terá de ser revisado e aprovado para realização do merge.
+obs: as vezes demora um pouco pra reconhecer que está de pé e no client retorna 404 notfound,
+só aguardar ficar totalmente funcional
