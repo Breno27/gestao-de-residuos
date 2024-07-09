@@ -1,44 +1,43 @@
 # gestao-de-residuos
 
-## para usuárops
+para rodar o programa com o gateway e service-discovery terá que adicionar os seguintes repositórios separados nos diretórios dessa mmaneira à seguir
 
-Como não tivemos aula de docker-compose confeso que deixei um pouco a desejar
-então não consegui fazer ele bater no link de verificação de saude do sistema para assim subir o outro
-como solução e gartantia de que o projeto suba corretamente, adicionei um script com dalay de 60s entre os containers pra garantia de efuncionamento
-start_with_delay.sh
-então pode demorar por volta de 3 min para subida completa do projeto, mas ta lindo!
+gateway
+```link
+    https://github.com/Breno27/gateway
+```
 
+service-discovery
+```link
+    https://github.com/Breno27/service-discovery
+```
 
-no arquivo do insomnia deixei bem detalhadinho as pastas, mas tem uma bem interessante que quero que dê atenção
+docker-compose e collection do insomnia
+````link
+    https://drive.google.com/drive/folders/1aFtuxO_IzmxLtuQM3OjzgzCXwUgVTHvb?usp=drive_link
+````
 
-Em Recipiente de lixo -> Atualiza Rcipiente ou Cadastra Reecipiente
+-----------------------------
+gestao-de-residuos-ms
+    -gestao-de-residuos
+    -gateway
+    -service-discovery
+    docker-compose
+-----------------------------
 
-quando atualizado o nivel para 70% da capacidade, ou já cadastrado assim, atualizada a tabela de notificação.
-onde pode validar nos scripts sql direto no banco do RM98136
-e também nos http's da pasta de notificação.
+```cmd
+    docker-compose up --build
+```
 
+o banco de dados deve ser configurado para acesso total à funcionalidade, não deixei disponibilizado pois foi criado baseado num db fechado oracle da faculdade 
 
-## para colaboradores do projeto
+para validação de que está tudo de pé, acesse o link
 
-NÃO REALIZAR ALTERAÇÕES DIRETO NA MAIN 
+```link
+    http://localhost:5050
+```
 
-para contribuir ao projeto, crie uma branch localmente para abertura de um PR
+e poderá visualizar o gateway e o gestaoderesiduos assim que estiver de pé
 
-utilize o comando:
-
-*git checkout -b \<nome da sua branch\>*
-
-realize as alterações que realiza subir dentro da sua branch
-
-ao final pode utilizar:
-
-git push
-
-e assim o próprio git te recomendará o comando correto para subida das alterações
-
-git push --set-upstream origin <nome da sua branch>
-(pode ser resumido em *git push -u origin \<nome da sua branch\>*)
-
-ao abrir o github dentro do projeto terá a opção de compare & pull request para criação do PR
-
-onde terá de ser revisado e aprovado para realização do merge.
+obs: as vezes demora um pouco pra reconhecer que está de pé e no client retorna 404 notfound,
+só aguardar ficar totalmente funcional
