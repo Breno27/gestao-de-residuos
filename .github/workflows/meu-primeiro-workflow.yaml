@@ -1,0 +1,18 @@
+name: Meu primeiro workflow
+on: push
+
+jobs:
+    job1-hello:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Imprimir mensagem
+              run: echo "Olá, Mundo"
+    job2-goodbye:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Step1 - Sequencia de instruções
+              run: |
+                  echo "Uma nova instrução"
+                  ls
+            - name: Step2 - Imprimir mensaagem
+              run: echo "Até logo!!"
