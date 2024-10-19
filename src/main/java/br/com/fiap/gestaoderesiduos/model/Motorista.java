@@ -26,6 +26,11 @@ public class Motorista {
     public Motorista() {
     }
 
+    public Motorista(String nome, String cnh) {
+        this.nome = nome;
+        this.cnh = cnh;
+    }
+
     public void setNome(String nome) {
         this.nome = nome;
     }
@@ -36,6 +41,10 @@ public class Motorista {
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getNome() {
