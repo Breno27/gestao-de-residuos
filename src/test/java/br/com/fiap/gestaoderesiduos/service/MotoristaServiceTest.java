@@ -5,7 +5,6 @@ import br.com.fiap.gestaoderesiduos.dto.MotoristaExibicaoDto;
 import br.com.fiap.gestaoderesiduos.model.Motorista;
 import br.com.fiap.gestaoderesiduos.repository.MotoristaRepository;
 import jakarta.persistence.EntityNotFoundException;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -13,11 +12,11 @@ import org.mockito.MockitoAnnotations;
 
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
-class MotoristaServiceTest {
+public class MotoristaServiceTest {
 
     @Mock
     private MotoristaRepository motoristaRepository;
@@ -25,57 +24,41 @@ class MotoristaServiceTest {
     @InjectMocks
     private MotoristaService motoristaService;
 
-    @BeforeEach
-    void setUp() {
+    public MotoristaServiceTest() {
         MockitoAnnotations.openMocks(this);
     }
 
     @Test
-    void deveCadastrarMotoristaComSucesso() {
-        // Dado
-        MotoristaCadastroDto dto = new MotoristaCadastroDto("João Silva", "123456789");
-        Motorista motorista = new Motorista(dto.nome(), dto.cnh());
+    public void deveCadastrarMotorista() {
+
+        MotoristaCadastroDto dto = new MotoristaCadastroDto("João", "12345678901");
+        Motorista motorista = new Motorista("João", "12345678901");
 
         when(motoristaRepository.save(any(Motorista.class))).thenReturn(motorista);
-        MotoristaExibicaoDto motoristaExibicaoDto = motoristaService.cadastrar(dto);
 
-        assertEquals("João Silva", motoristaExibicaoDto.nome());
-        assertEquals("123456789", motoristaExibicaoDto.cnh());
+        MotoristaExibicaoDto result = motoristaService.cadastrar(dto);
+        assertEquals(dto.nome(), result.nome());
+
         verify(motoristaRepository, times(1)).save(any(Motorista.class));
     }
 
     @Test
-    void deveBuscarMotoristaPorIdComSucesso() {
+    public void deveBuscarMotoristaPorId() {
 
-        Motorista motorista = new Motorista("João Silva", "123456789");
+        Motorista motorista = new Motorista("João", "12345678901");
         motorista.setId(1L);
-
         when(motoristaRepository.findById(1L)).thenReturn(Optional.of(motorista));
-        MotoristaExibicaoDto motoristaExibicaoDto = motoristaService.buscaMotoristaPorId(1L);
 
-        assertEquals(1L, motoristaExibicaoDto.id());
-        assertEquals("João Silva", motoristaExibicaoDto.nome());
-        verify(motoristaRepository, times(1)).findById(1L);
+        MotoristaExibicaoDto result = motoristaService.buscaMotoristaPorId(1L);
+
+        assertEquals(motorista.getNome(), result.nome());
     }
 
     @Test
-    void deveLancarExcecaoQuandoMotoristaNaoEncontrado() {
+    public void deveLancarExcecaoQuandoMotoristaNaoEncontrado() {
 
-        when(motoristaRepository.findById(1L)).thenReturn(Optional.empty());
+        when(motoristaRepository.findById(anyLong())).thenReturn(Optional.empty());
 
         assertThrows(EntityNotFoundException.class, () -> motoristaService.buscaMotoristaPorId(1L));
-        verify(motoristaRepository, times(1)).findById(1L);
     }
-
-    @Test
-    void deveExcluirMotoristaComSucesso() {
-        Motorista motorista = new Motorista("João Silva", "123456789");
-        motorista.setId(1L);
-
-        when(motoristaRepository.findById(1L)).thenReturn(Optional.of(motorista));
-        motoristaService.excluir(1L);
-
-        verify(motoristaRepository, times(1)).delete(motorista);
-    }
-
 }

@@ -1,10 +1,10 @@
-# gestao-de-residuos
+# Gestão de Resíduos
 
-para rodar o programa com o gateway e service-discovery terá que adicionar os seguintes repositórios separados nos diretórios dessa mmaneira à seguir
+Para rodar o programa com o Gateway e Service-Discovery, você deverá adicionar os seguintes repositórios separados nos diretórios dessa maneira:
 
-gateway
+### Gateway
 ```link
-    https://github.com/Breno27/gateway
+https://github.com/Breno27/gateway
 ```
 
 service-discovery
@@ -17,13 +17,17 @@ docker-compose e collection do insomnia
     https://drive.google.com/drive/folders/1aFtuxO_IzmxLtuQM3OjzgzCXwUgVTHvb?usp=drive_link
 ````
 
------------------------------
+Estrutura dos Diretórios
+    
+```
 gestao-de-residuos-ms
-    -gestao-de-residuos
-    -gateway
-    -service-discovery
-    docker-compose
------------------------------
+    ├── gestao-de-residuos
+    ├── gateway
+    ├── service-discovery
+    └── docker-compose
+ ```
+
+Comando para Subir os Containers
 
 ```cmd
     docker-compose up --build
@@ -39,5 +43,10 @@ para validação de que está tudo de pé, acesse o link
 
 e poderá visualizar o gateway e o gestaoderesiduos assim que estiver de pé
 
-obs: as vezes demora um pouco pra reconhecer que está de pé e no client retorna 404 notfound,
-só aguardar ficar totalmente funcional
+Você poderá visualizar o Gateway e o Gestão de Resíduos assim que estiverem de pé. Obs: Às vezes, demora um pouco para reconhecer que está de pé e o cliente retorna 404 Not Found. Apenas aguarde até ficar totalmente funcional.
+
+para rodar os testes basta rodar no terminal
+
+```cmd
+    mvn test
+```
